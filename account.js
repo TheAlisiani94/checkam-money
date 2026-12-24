@@ -72,7 +72,7 @@ window.Site = (() => {
     addEventListener('pageshow', () => { $('agoogle').disabled = false; });
     addEventListener('storage', e => { if (e.key === KEY && uid && read()?.uid !== uid) location.reload(); });
     const out = async scope => { try { await call('/auth/v1/logout?scope=' + scope, { token: await token() }); } catch {} clear(); location.replace(here()); };
-    $('acout').onclick = $('topout').onclick = () => out('local'); $('acall').onclick = () => out('global');
+    $('acout').onclick = () => out('local'); $('acall').onclick = () => out('global');
     $('acdelf').onsubmit = async e => { e.preventDefault(); if ($('acdel').value.trim().toLowerCase() !== email.toLowerCase()) return $('acmsg').textContent = 'That is not the email of this account. Nothing was deleted.';
       try { await call('/rest/v1/rpc/delete_my_account', { body: {}, token: await token() }); clear(); location.replace(here()); } catch { $('acmsg').textContent = 'Your account was not deleted. Try again in a moment.'; } };
   }

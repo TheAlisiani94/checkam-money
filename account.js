@@ -71,9 +71,8 @@ window.Site = (() => {
     $('agoogle').onclick = async () => { $('agoogle').disabled = true; try { await google(); } catch { $('agoogle').disabled = false; show('This browser blocked the sign-in. Allow site storage, or try another browser.'); } };
     addEventListener('pageshow', () => { $('agoogle').disabled = false; });
     addEventListener('storage', e => { if (e.key === KEY && uid && read()?.uid !== uid) location.reload(); });
-    $('opacc').onclick = () => { $('acem').textContent = email; $('acmsg').textContent = $('acdel').value = ''; $('accd').showModal(); };
     const out = async scope => { try { await call('/auth/v1/logout?scope=' + scope, { token: await token() }); } catch {} clear(); location.replace(here()); };
-    $('acout').onclick = () => out('local'); $('acall').onclick = () => out('global');
+    $('acout').onclick = $('topout').onclick = () => out('local'); $('acall').onclick = () => out('global');
     $('acdelf').onsubmit = async e => { e.preventDefault(); if ($('acdel').value.trim().toLowerCase() !== email.toLowerCase()) return $('acmsg').textContent = 'That is not the email of this account. Nothing was deleted.';
       try { await call('/rest/v1/rpc/delete_my_account', { body: {}, token: await token() }); clear(); location.replace(here()); } catch { $('acmsg').textContent = 'Your account was not deleted. Try again in a moment.'; } };
   }
@@ -88,7 +87,7 @@ window.Site = (() => {
       else if (!read()) { show(q.get('error') === 'access_denied' ? 'Sign-in was cancelled.' : 'Google sign-in did not finish. Try again.'); return null; }
     }
     const s = read(); if (!s) { show(); return null; }
-    uid = s.uid; email = s.email; $('opacc').hidden = false; return col;
+    uid = s.uid; email = s.email; $('acem').textContent = email; $('acav').textContent = (email[0] || '').toUpperCase(); return col;
   }
   return { on, start, email: () => email, signedIn: () => !!uid };
 })();

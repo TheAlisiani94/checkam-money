@@ -1,0 +1,7 @@
+// From Supabase > Project Settings > API. Both values are meant to be public.
+// Never put a "secret" or "service_role" key here.
+// While these are empty the site runs in test mode: no accounts, records stay in the browser.
+window.TRACKER_CONFIG = {
+  url: 'https://hibmcacdcccazptbwhoz.supabase.co',
+  key: 'sb_publishable_ixiTybFFb_X2Li-gfbxTPg_ECjmRz1r'
+};

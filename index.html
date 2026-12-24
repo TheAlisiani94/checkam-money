@@ -246,7 +246,7 @@ function render(){
   if(moveN&&mode==='account'){const n=moveN;moveN=0;toast(n+' record'+(n>1?'s':'')+' found on this device.','Move to my account',async()=>{const l=readLocal();await restore(l,!docs.settings);try{localStorage.removeItem(KEY)}catch{}})}
   if(!setUp){document.querySelectorAll('[data-s]').forEach(s=>s.hidden=true);$('ctl').hidden=true;$('tools').hidden=false;$('ttl').textContent='Welcome';if(!$('setslot').firstChild){$('setslot').append($('setf'));draftSet();$('setsave').textContent='Start tracking'}return}
   if($('setslot').firstChild)$('park').append($('setf'));
-  if(!C.includes(V))V=C.find(c=>E.some(e=>e.c===c))||C[0];const onR=page()==='records',every=onR&&rAll&&C.length>1;const h=V,now=today().slice(0,7);
+  if(!C.includes(V))V=C.find(c=>E.some(e=>e.c===c))||C.find(c=>S.open[c])||C[0];const onR=page()==='records',every=onR&&rAll&&C.length>1;const h=V,now=today().slice(0,7);
   document.querySelectorAll('.vs').forEach(x=>{x.innerHTML=C.map(c=>`<button data-v="${c}" aria-pressed="${c===V&&!(every&&x.id==='ctlv')}">${esc(sym(c)===c?c:sym(c)+' '+c)}</button>`).join('')+(onR&&x.id==='ctlv'?`<button data-v="*" aria-pressed="${every}">All currencies</button>`:'');if(x.id!=='ctlv')x.hidden=C.length<2});
   /* home */
   $('bal').innerHTML=C.map(c=>{const f=flow(E,c),b=rnd((S.open[c]||0)+f.left,c),m=comb(inP(now),c);return`<div class="cc"><p>${esc(cname(c))}</p><div style="display:block"><p>${b<0?'More went out than you had':'You have'}</p><b>${esc(fmt(b,c))}</b></div><div><span>This month in ${esc(fmt(m.inn+Math.max(0,m.loan),c))}</span><span>Out ${esc(fmt(m.gone+Math.max(0,-m.loan),c))}</span>${rnd(f.save,c)?`<span>Savings ${esc(fmt(f.save,c))}</span>`:''}</div></div>`}).join('');

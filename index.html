@@ -34,13 +34,14 @@ nav a{display:flex;gap:12px;align-items:center;min-height:50px;padding:0 14px;bo
 main{padding:22px clamp(16px,3vw,30px) 60px;display:grid;gap:20px;align-content:start}
 #head{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:3;background:var(--bg);padding:12px 0;margin:-12px 0}#head button{min-height:44px;padding:8px 14px;font-size:14px}#navprof{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--g);color:var(--on);flex:none}#navprof svg{width:24px;height:24px}#navprof[aria-current]{outline:3px solid var(--gold);outline-offset:2px}#head #pback{display:flex;align-items:center;gap:6px;padding:8px 16px 8px 10px;flex:none}
 @media(max-width:760px){#app{grid-template-columns:minmax(0,1fr)}nav{position:fixed;inset:auto 0 0;height:auto;z-index:5;flex-direction:row;justify-content:space-around;gap:0;padding:6px 6px max(6px,env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line)}nav h1{display:none}nav a{flex:1;flex-direction:column;justify-content:center;gap:2px;font-size:13px;min-height:54px;padding:0}main{padding-bottom:110px}}
+#demo{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--gold);color:#211700;border-radius:14px;padding:5px 6px 5px 16px;font-size:14px;font-weight:700}#demo button{background:#211700;color:#fff;min-height:44px;padding:6px 16px;font-size:14px;border-radius:11px;flex:none}
 .onprof nav a{visibility:hidden}@media(max-width:760px){.onprof nav{display:none}.onprof main{padding-bottom:40px}}
 .nonav #app{grid-template-columns:minmax(0,1fr);max-width:760px}.nonav nav{display:none}
 </style>
 <div id="app">
 <nav aria-label="Menu"><h1>CheckAm Money</h1><a href="#home"><svg><path d="M3 10l8-7 8 7v9H3zM8 19v-6h6v6"/></svg>Home</a><a href="#records"><svg><path d="M7 5h12M7 11h12M7 17h12M3 5h.01M3 11h.01M3 17h.01"/></svg>Records</a><a href="#add"><svg><path d="M11 4v14M4 11h14"/></svg>Add</a><a href="#plan"><svg><circle cx="11" cy="11" r="8"/><circle cx="11" cy="11" r="3"/></svg>Plan</a><a href="#learn"><svg><path d="M4 18v-6M11 18V4M18 18v-9"/></svg>Learn</a></nav>
 <main>
-<div id="demo" class="card row sp" style="background:var(--gold);color:#211700;padding:12px 18px" hidden><b>Example only. Nothing is saved.</b><div class="row"><button type="button" id="dtour" style="background:#fff;color:#211700">Show me around</button><button id="enddemo" style="background:#211700;color:#fff">Start my own</button></div></div>
+<div id="demo" hidden><span>Example. Nothing is saved.</span><button type="button" id="enddemo">Start my own</button></div>
 <div id="head"><button type="button" id="pback" hidden><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M13 4l-7 7 7 7"/></svg><span></span></button><div style="flex:1 1 auto"><h2 id="ttl">CheckAm Money</h2><small id="where" role="status">Opening your records…</small></div><div class="row" id="tools"><button id="opencur" hidden>Currencies</button><button id="openbak">Back up</button></div><a href="#profile" id="navprof" aria-label="Profile" title="Profile" hidden><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="7.500" r="3.700"/><path d="M4 19c0-7.300 14-7.300 14 0"/></svg></a></div>
 <div id="slow" class="card row" hidden><p>Your saved records haven't answered yet. Check your internet. You can also reload this page.</p><button id="usedev">Use this device instead</button></div>
 
@@ -356,7 +357,8 @@ const inP=p=>E.filter(e=>e.d.startsWith(p)),pre=()=>per==='month'?ym:per==='year
 const bar=(l,v,w,x='',t=null)=>`<div class="br ${x}"><span>${l}</span><span>${v}</span><i><u style="width:${Math.max(0,Math.min(100,w||0))}%"></u>${t!=null?`<s style="left:${Math.min(100,t)}%"></s>`:''}</i></div>`;
 const pc=n=>(n>0&&n<1?'<1':Math.round(n))+'%';
 const opts=(sel,list,v)=>{const h=list.map(([a,b])=>`<option value="${esc(a)}">${esc(b)}</option>`).join('');if(sel._h!==h){sel._h=h;sel.innerHTML=h}if(v!=null)sel.value=v;if(sel.selectedIndex<0)sel.selectedIndex=0};
-const page=()=>{const h=location.hash.slice(1);return TT[h]&&(h!=='profile'||mode==='account'&&Site.signedIn())?h:'home'},go=p=>{if(page()===p)route();else location.hash=p};
+const hasProf=()=>mode==='demo'||mode==='account'&&Site.signedIn();
+const page=()=>{const h=location.hash.slice(1);return TT[h]&&(h!=='profile'||hasProf())?h:'home'},go=p=>{if(page()===p)route();else location.hash=p};
 function route(){if(mode==='loading')return;const p=page();document.querySelectorAll('[data-s]').forEach(s=>s.hidden=s.dataset.s!==p);document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+((q=>q==='import'?'add':q)(p==='profile'?ret.p:p))?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('ctl').hidden=!['records','plan','learn'].includes(p);$('ctlv').hidden=C.length<2;$('tools').hidden=p!=='home';$('ttl').textContent=p==='add'&&editing?'Edit record':TT[p];const pf=p==='profile';document.body.classList.toggle('onprof',pf);$('pback').hidden=!pf;$('pback').lastElementChild.textContent='Back';$('pback').setAttribute('aria-label','Back to '+TT[ret.p]);pf?$('navprof').setAttribute('aria-current','page'):$('navprof').removeAttribute('aria-current');if(!pf&&p!==lastP)ret={p,y:0};lastP=p}
 let ret={p:'home',y:0},lastP='',inApp=false;
 addEventListener('scroll',()=>{if(page()!=='profile'&&page()===lastP)ret={p:lastP,y:scrollY}},{passive:true});
@@ -367,7 +369,7 @@ const row=e=>`<button class="rec" data-ed="${esc(e.id)}">${ic(e.k)}<span><b>${es
 const dayN=d=>d===today()?'Today':new Date(...d.split('-').map((x,i)=>i===1?x-1:+x)).toLocaleDateString('en',{weekday:'short',day:'numeric',month:'short',...(d.slice(0,4)===today().slice(0,4)?{}:{year:'numeric'})});
 function render(){
   if(mode==='loading')return;per=page()==='records'?pr:po;derive();document.body.classList.remove('nonav');
-  $('demo').hidden=mode!=='demo';$('auth').hidden=true;$('exl').hidden=C.length>0||mode==='demo';$('openbak').hidden=mode==='account'&&Site.signedIn();$('navprof').hidden=mode!=='account'||!Site.signedIn();
+  $('demo').hidden=mode!=='demo';$('auth').hidden=true;$('exl').hidden=C.length>0||mode==='demo';$('openbak').hidden=hasProf();$('navprof').hidden=!hasProf();if(hasProf()){const m=mode==='demo'?'you@example.com':Site.email();$('acem').textContent=m;$('acav').textContent=(m[0]||'').toUpperCase()}
   {const m=mode==='device'?persist?'Saved only in this browser. Back up often.':'This browser will not keep records. Copy a backup before you close.':'';$('where').textContent=m;$('where').hidden=!m}
   if(moveN&&mode==='account'){const n=moveN;moveN=0;toast(n+' record'+(n>1?'s':'')+' found on this device.','Move to my account',async()=>{const l=readLocal();await restore(l,!docs.settings);try{localStorage.removeItem(KEY)}catch{}})}
   if(!C.includes(V))V=C.find(c=>E.some(e=>e.c===c))||C.find(c=>S.open[c])||C[0]||'';const onR=page()==='records',every=onR&&rAll&&C.length>1;const h=V,now=today().slice(0,7);
@@ -757,7 +759,7 @@ const TOUR=()=>[['home','#bal','What you have','Each currency has its own box, w
  ['add','#kinds','Add','Record one payment, or upload a PDF, Excel or CSV bank statement and have it sorted for you.'],
  ['plan','#planf','Plan','Choose how much of your income goes to each part. You can also save toward goals, such as a car or a house.'],
  ['learn','#obs','Learn','See what took the most, who you helped and how the months compare.'],
- ...(mode==='account'&&Site.signedIn()?[['profile','#acout','Profile','Open this from any page with the round icon at the top right. Sign out here, change currencies or back up your records.']]:[])];
+ ...(hasProf()?[['profile','#acout','Profile','Open this from any page with the round icon at the top right. Sign out here, change currencies or back up your records.']]:[])];
 let tl=[],ti=0,tk=0;const nap=n=>new Promise(f=>setTimeout(f,n));
 function spot(el,pad=8,clip=1e9){const r=el.getBoundingClientRect(),h=$('hole').style,t=Math.max(6,r.top-pad),l=Math.max(6,r.left-pad);h.left=l+'px';h.top=t+'px';h.width=Math.min(innerWidth-6,r.right+pad)-l+'px';h.height=Math.max(40,Math.min(r.bottom+pad-t,clip))+'px'}
 async function tstep(n,quick){const k=++tk,[p,sel,t,x]=tl[ti=n],last=n===tl.length-1,small=innerWidth<=760,cd=$('tcard');$('hole').classList.remove('drag');
@@ -766,7 +768,7 @@ async function tstep(n,quick){const k=++tk,[p,sel,t,x]=tl[ti=n],last=n===tl.leng
   if(page()!==p){const a=document.querySelector(`#app a[href="#${p}"]`);if(!quick&&!still()&&a){if(small)cd.style.top=low()-14+'px';spot(a,4);await nap(950);if(k!==tk)return}go(p);await nap(90);if(k!==tk)return}
   const el=document.querySelector(sel);scrollTo(0,Math.max(0,el.getBoundingClientRect().top+scrollY-(small?70:90)));await nap(30);if(k!==tk)return;const r=el.getBoundingClientRect(),top=r.top>innerHeight*.45;cd.style.top=(top?14:low())+'px';spot(el,10,top?1e9:low()-r.top-6);{const q=$('bal').children;$('hole').classList.toggle('side',q.length>1&&q[0].offsetTop===q[1].offsetTop)}$('hole').classList.toggle('drag',sel==='#bal'&&C.length>1&&!still())}
 function tour(){if($('tour').open)return;tl=TOUR();$('tour').showModal();tstep(0,true);$('tnext').focus()}
-$('tnext').onclick=()=>ti<tl.length-1?tstep(ti+1):$('tour').close();$('tback').onclick=()=>tstep(ti-1,true);$('tskip').onclick=()=>$('tour').close();$('tour').onclose=()=>{tk++;go('home');scrollTo(0,0)};addEventListener('resize',()=>{if($('tour').open)tstep(ti,true)});$('dtour').onclick=()=>tour();
+$('tnext').onclick=()=>ti<tl.length-1?tstep(ti+1):$('tour').close();$('tback').onclick=()=>tstep(ti-1,true);$('tskip').onclick=()=>$('tour').close();$('tour').onclose=()=>{tk++;go('home');scrollTo(0,0)};addEventListener('resize',()=>{if($('tour').open)tstep(ti,true)});
 
 /* welcome page: the sample screens are the real screens, drawn once with the example figures */
 const LOOK=[['Home','See what you have now and where this month went.'],['Records','Every payment in one list, with a set of totals for each currency.'],['Plan','Choose how to share out your income, and save for a car, land or a wedding.'],['Learn','See the pattern: what took the most and who you helped.']];
@@ -810,6 +812,8 @@ let was;function sampleData(only){const now=today().slice(0,7),ok=c=>!only||only
   return now}
 $('startdemo').onclick=()=>{was=mode;real=docs;const now=sampleData();document.body.classList.remove('land');mode='demo';pr='year';po='month';ym=now;V='USD';render();clearF();formK();go('home');scrollTo(0,0)};
 $('ademo').onclick=()=>$('startdemo').click();
+/* in the example, the account buttons only leave the example: they never touch a real account */
+for(const[id,ev]of[['acout','click'],['acall','click'],['acdelf','submit']])addEventListener(ev,e=>{if(mode==='demo'&&e.target.closest?.('#'+id)){e.preventDefault();e.stopImmediatePropagation();$('enddemo').click()}},true);
 $('enddemo').onclick=()=>{if(Site.on&&!Site.signedIn()){location.hash='';return location.reload()}mode=was;docs=was==='device'?(persist?readLocal():real):real;real=null;clearF();noteDirty=false;ym=today().slice(0,7);V='';go('home');render();scrollTo(0,0)};
 
 addEventListener('storage',e=>{if(e.key===KEY&&mode==='device'){docs=readLocal();render()}});document.addEventListener('visibilitychange',()=>{if(!document.hidden)freshDate()});

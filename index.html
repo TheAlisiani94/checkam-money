@@ -76,7 +76,7 @@ main{padding:22px clamp(16px,3vw,30px) 60px;display:grid;gap:20px;align-content:
 <details><summary>Does it connect to my bank?</summary><p>No. You add each payment yourself, or upload a PDF, Excel or CSV statement and check how it was sorted before anything is saved. It cannot move your money.</p></details>
 <details><summary>Does it convert currencies?</summary><p>No. Each currency has its own balance and its own records, so you always see real amounts.</p></details>
 <details><summary>Can I take my records out or leave?</summary><p>Yes. You can download everything whenever you like, and delete your account and all its records from your profile.</p></details>
-</div><div class="wat"><h3>See it in motion</h3><p>Seven short steps, from your first balance to your first budget.</p><button type="button" class="main" id="lguide">Watch how it works</button></div></div><div class="w lfoot"><a href="money-tracker.html">What it does</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="mailto:goingmywaytech@gmail.com">Contact</a></div></section>
+</div><div class="wat"><h3>See it in motion</h3><p>Eight short steps, from your first balance to your first report.</p><button type="button" class="main" id="lguide">Watch how it works</button></div></div><div class="w lfoot"><a href="money-tracker.html">What it does</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="mailto:goingmywaytech@gmail.com">Contact</a></div></section>
 
 
 <style>
@@ -160,7 +160,7 @@ main{padding:22px clamp(16px,3vw,30px) 60px;display:grid;gap:20px;align-content:
 
 <style>:is(#trend,.s-trend){display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(6px,2vw,16px)}:is(#trend,.s-trend) .c{height:150px;display:flex;align-items:flex-end;gap:3px}:is(#trend,.s-trend) u{flex:1;background:var(--gold);min-height:3px;border-radius:6px 6px 0 0}:is(#trend,.s-trend) u:first-child{background:var(--g)}:is(#trend,.s-trend) p{font-size:14px;font-weight:700}:is(#trend,.s-trend) small{font-size:13px}:is(#obs,.s-obs){margin:0;padding:0;list-style:none;display:grid;gap:10px}:is(#obs,.s-obs) li{background:var(--mint);border-radius:14px;padding:13px 16px;font-weight:600}</style>
 <style>:root{--c1:light-dark(#257de0,#338ced);--c2:light-dark(#f47230,#e76624);--c3:light-dark(#00b894,#00a888);--c4:light-dark(#f2a600,#d28e05);--c5:light-dark(#ee7fac,#e24d8b);--c6:light-dark(#008a17,#0aac23);--c7:light-dark(#6a4ce2,#9887ef);--c8:light-dark(#9aa8a1,#6d7f76)}
-#sttab,.s-sttab{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,30%),1fr));gap:8px}.s-per{display:flex;flex-wrap:nowrap}.s-per .bt{flex:1 1 auto;padding:6px 7px;text-align:center}.s-fld{font-size:15px;margin-bottom:14px}.s-fld div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:6px}.s-sttab .bt{border-radius:14px}:is(#sttab button,.s-sttab .bt){background:var(--bg);color:var(--ink);text-align:left;padding:12px 16px;font-weight:600}#sttab b,.s-sttab b{display:block;font-size:clamp(16px,4.6vw,20px);font-weight:800;overflow-wrap:anywhere}:is(#sttab [aria-pressed=true],.s-sttab .on){background:var(--g);color:var(--on)}
+#sttab,.s-sttab{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,30%),1fr));gap:8px}.s-per{display:flex;flex-wrap:nowrap}.s-per .bt{flex:1 1 auto;padding:6px 7px;text-align:center}.s-fld{font-size:15px;margin-bottom:14px}.s-fld div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:6px}.s-sttab .bt{border-radius:14px}:is(#sttab button,.s-sttab .bt){background:var(--bg);color:var(--ink);text-align:left;padding:12px 16px;font-weight:600}#sttab b,.s-sttab b{display:block;font-size:clamp(16px,4.6vw,20px);font-weight:800;overflow-wrap:anywhere}:is(#sttab [aria-pressed=true],.s-sttab .on){background:var(--g);color:var(--on)}.s-sttab{grid-template-columns:1fr}.s-sttab :is(button,.bt){display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap}@media(max-width:560px){#sttab{grid-template-columns:1fr}#sttab :is(button,.bt){display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap}}
 .pie{position:relative;width:min(270px,100%);margin:4px auto}.pie svg{display:block;width:100%;height:auto;stroke-linecap:butt}.pie circle{fill:none;stroke-width:6.200;cursor:pointer;transition:opacity .15s}.pie:has(.on) circle:not(.on){opacity:.35}.pie div{position:absolute;inset:22%;display:grid;align-content:center;text-align:center;pointer-events:none}.pie b{font-size:22px;font-weight:800;line-height:1.2;overflow-wrap:anywhere}.pie small{line-height:1.3;overflow-wrap:anywhere}
 .sl{grid-template-columns:14px 46px minmax(0,1fr) auto}.sl i{width:14px;height:14px;border-radius:4px}.sl .p{color:var(--mut);font-weight:700}</style>
 <section data-s="learn" class="g2" hidden><div class="st"><div class="card st" id="stc"><div id="sttab" class="num" role="group" aria-label="Show"></div><div id="stp" class="pie num"></div><div id="stl" class="num"></div></div><div class="card st"><h3>What the numbers say</h3><ul id="obs"></ul></div><div class="card st" id="rptc"><h3>Report</h3><p>One clean page for a month or a year, to print or save as a PDF.</p><div class="row"><button type="button" class="main" data-rt="month">Monthly report</button><button type="button" data-rt="year">Yearly report</button></div></div><div class="card st" id="notef"><label for="note"><span id="notel" style="font-size:18px;font-weight:700"></span><textarea id="note" rows="4" maxlength="3000" placeholder="What went well? What will you change next month?"></textarea></label><div class="row"><button class="main" id="notes">Save lesson</button><small id="notest" role="status"></small></div></div></div>
@@ -177,7 +177,7 @@ main{padding:22px clamp(16px,3vw,30px) 60px;display:grid;gap:20px;align-content:
 <dialog id="curd" aria-label="Currencies"><div class="st"><div class="row" style="justify-content:space-between"><h2>Currencies</h2><button data-close>Close</button></div><div id="dlgslot"></div><div id="wipe" class="row" style="border-top:1px solid var(--line);padding-top:14px"><button id="wipeb" class="bad">Delete all my records</button><span id="wipec" class="row" hidden><span>This cannot be undone.</span><button id="wipey" class="bad">Yes, delete everything</button><button id="wipen">Keep them</button></span></div></div></dialog>
 <div hidden id="park"><form id="setf" class="st" novalidate><div id="crs"></div><div class="half"><label for="newc">Add a currency<select id="newc"></select></label></div><p id="serr" class="bad" role="alert" hidden></p><div><button class="main" id="setsave">Save</button></div></form></div>
 <dialog id="bakd" aria-label="Back up"><div class="st"><div class="row" style="justify-content:space-between"><h2>Back up</h2><button data-close>Close</button></div><p id="bakp"></p><div class="row"><button id="dlj" hidden>Download backup</button><button id="dlc" hidden>Download for Excel (CSV)</button><button id="cpj">Copy backup text</button><button id="cpc">Copy as CSV</button></div><textarea id="out" rows="4" readonly aria-label="Text to copy by hand" hidden></textarea><h3>Restore a backup</h3><label for="inf">Choose a backup file<input type="file" id="inf" accept=".json,.txt,application/json"></label><label for="int">Or paste backup text<textarea id="int" rows="3"></textarea></label><div><button class="main" id="res">Restore</button></div><small>Restoring adds to what is here. A record that exists in both is replaced by the backup's copy. Currencies, accounts, budgets, targets, goals and monthly repeats come from the backup.</small><p id="bakm" role="status"></p></div></dialog>
-<style>#navprof{position:relative}#navprof[data-n]::after{content:attr(data-n);position:absolute;top:-4px;right:-4px;min-width:21px;height:21px;padding:0 5px;border-radius:99px;background:var(--gold);color:#231a00;font-size:12px;font-weight:800;display:grid;place-items:center}.fbi{border-top:1px solid var(--line);padding:14px 0;display:grid;gap:6px}.fbi p{white-space:pre-wrap;overflow-wrap:anywhere}#fbx a{color:var(--g)}#fbt{resize:vertical;min-height:130px}</style>
+<style>#where.offl{display:block;background:var(--gold);color:#231a00;border-radius:10px;padding:6px 12px;margin-top:4px;font-weight:600;width:fit-content}#navprof{position:relative}#navprof[data-n]::after{content:attr(data-n);position:absolute;top:-4px;right:-4px;min-width:21px;height:21px;padding:0 5px;border-radius:99px;background:var(--gold);color:#231a00;font-size:12px;font-weight:800;display:grid;place-items:center}.fbi{border-top:1px solid var(--line);padding:14px 0;display:grid;gap:6px}.fbi p{white-space:pre-wrap;overflow-wrap:anywhere}#fbx a{color:var(--g)}#fbt{resize:vertical;min-height:130px}</style>
 <dialog id="fbd" aria-labelledby="fbh"><form id="fbf" class="st" novalidate><div class="row sp"><h2 id="fbh">Send feedback</h2><button type="button" data-close>Close</button></div><div><p class="q" style="font-size:16px">What is it about?</p><div class="gch" id="fbk" role="group" aria-label="What is it about?"><button type="button" data-k="problem">Something is not working</button><button type="button" data-k="idea">I have an idea</button><button type="button" data-k="other">Something else</button></div></div>
 <label for="fbt"><span id="fbq"></span><textarea id="fbt" rows="5" maxlength="2000"></textarea></label><label class="chk" for="fbe"><input type="checkbox" id="fbe">You can reply to me by email</label><p class="mut">We get what you type and the kind of phone or browser you use. Your records and balances are not sent. Please do not type passwords or account numbers.</p><p id="fberr" class="bad" role="alert" hidden></p><div><button class="main" id="fbs">Send</button></div></form></dialog>
 <dialog id="fbl" aria-labelledby="fblh"><div class="st"><div class="row sp"><h2 id="fblh">Feedback</h2><button type="button" data-close>Close</button></div><p id="fble" class="bad" role="alert" hidden></p><div id="fbx"></div></div></dialog>
@@ -238,14 +238,14 @@ window.Site = (() => {
     clear(); (stay ? localStorage : sessionStorage).setItem(KEY, JSON.stringify(v)); return v;
   };
 
-  async function call(path, { method = 'POST', body, token } = {}) {
-    let r;
+  async function call(path, { method = 'POST', body, token, ms = 20000 } = {}) {
+    let r; const stop = new AbortController(), t0 = setTimeout(() => stop.abort(), ms);
     try {
-      r = await fetch(base + path, { method, cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer',
+      r = await fetch(base + path, { method, signal: stop.signal, cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer',
         headers: { apikey: C.key, ...(token ? { Authorization: 'Bearer ' + token } : {}), ...(body ? { 'Content-Type': 'application/json' } : {}) },
         body: body ? JSON.stringify(body) : undefined });
-    } catch { throw { code: 'offline' }; }
-    const t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null; } catch {}
+    } catch { throw { code: 'offline' }; } finally { clearTimeout(t0); }
+    let t; try { t = await r.text(); } catch { throw { code: 'offline' }; } let j = null; try { j = t ? JSON.parse(t) : null; } catch {}
     if (!r.ok) throw { code: j?.error_code || (/account_full/.test(j?.message) ? 'quota_exceeded' : /feedback_limit/.test(j?.message) ? 'feedback_limit' : j?.code) || 'http_' + r.status, status: r.status };
     return j;
   }
@@ -260,26 +260,68 @@ window.Site = (() => {
       s = read(); if (!s) throw { code: 'signed_out' };
       if (s.exp - Date.now() > 60000) return s.access_token;
       try { return keep(await call('/auth/v1/token?grant_type=refresh_token', { body: { refresh_token: s.refresh_token } }), s.stay).access_token; }
-      catch (e) { if (e.status >= 400 && e.status < 500 && e.status !== 429) { clear(); location.reload(); throw { code: 'signed_out' }; } throw e; }
+      catch (e) { if (e.status >= 400 && e.status < 500 && e.status !== 429) { clear(); dropCopy(); location.reload(); throw { code: 'signed_out' }; } throw e; }
     });
   }
 
+  /* Without internet: changes wait in a queue on this device and are sent in order later. A copy of the records opens the
+     page offline. Both live where the session lives: on the device only if the person chose to stay signed in, otherwise in this tab. */
+  const CK = 'tracker-copy', QK = 'tracker-q-';
+  const isO = x => x && typeof x === 'object' && !Array.isArray(x);
+  const mix = (a, b) => { const o = { ...(isO(a) ? a : {}) }; for (const k of Object.keys(b)) if (k !== '__proto__') o[k] = isO(b[k]) ? mix(o[k], b[k]) : b[k]; return o; };
+  const home = () => read()?.stay ? localStorage : sessionStorage;
+  const queue = () => { const o = []; for (const s of stores()) for (let i = 0; i < s.length; i++) { const k = s.key(i); if (k?.startsWith(QK)) try { const v = JSON.parse(s.getItem(k)); if (v?.uid === uid && isO(v.p)) o.push({ ...v, k, s }); } catch {} } return o.sort((a, b) => a.k < b.k ? -1 : 1); };
+  const dropCopy = () => stores().forEach(s => { try { s.removeItem(CK); } catch {} });
+  const forget = () => { dropCopy(); for (const q of queue()) q.s.removeItem(q.k); };
+  let known = null, state = () => {}, off = false, qn = 0;
+  const keepCopy = () => { if (!known) return; try { home().setItem(CK, JSON.stringify({ uid, docs: known })); } catch { dropCopy(); } };
+  const readCopy = () => { for (const s of stores()) try { const v = JSON.parse(s.getItem(CK)); if (v?.uid === uid && isO(v.docs)) return v.docs; } catch {} return null; };
+  const tell = () => { const q = queue(); state({ waiting: q.filter(x => !x.bad).length, failed: q.filter(x => x.bad).length, offline: off, stays: !!read()?.stay }); };
+  const show2 = docs => { let d = { ...docs }; for (const q of queue()) d = { ...d, [q.id]: mix(d[q.id], q.p) }; listen?.({ metadata: { fromCache: false }, docs: Object.keys(d).map(id => ({ id, data: () => d[id] })) }); };
+  const wait = (id, p) => { home().setItem(QK + String(Date.now()).padStart(15, '0') + '-' + String(++qn).padStart(4, '0') + '-' + Math.random().toString(36).slice(2, 6), JSON.stringify({ uid, id, p })); };
+
   /* the store, in the shape the page already uses */
-  let writes = 0, seen = 0, listen = null;
+  let writes = 0, seen = 0, listen = null, busy = null;
   const change = async f => { writes++; seen++; try { return await f(); } finally { writes--; seen++; } };
   async function load() {
     const at = seen, out = [];
-    for (let from = 0; ; from += 500) { const p = await call(`/rest/v1/docs?select=id,data&order=id&limit=500&offset=${from}`, { method: 'GET', token: await token() }); out.push(...p); if (p.length < 500) break; }
-    if (!writes && at === seen) listen?.({ metadata: { fromCache: false }, docs: out.map(d => ({ id: d.id, data: () => d.data })) });
+    try { for (let from = 0; ; from += 500) { const p = await call(`/rest/v1/docs?select=id,data&order=id&limit=500&offset=${from}`, { method: 'GET', token: await token() }); out.push(...p); if (p.length < 500) break; } }
+    catch (e) { if (e.code === 'offline') { off = true; tell(); } throw e; }
+    off = false;
+    if (!writes && at === seen) { known = Object.fromEntries(out.map(d => [d.id, d.data])); keepCopy(); show2(known); tell(); }
     else if (!writes) return load();
   }
-  const save = (id, patch) => change(async () => call('/rest/v1/rpc/save_doc', { body: { p_id: id, p_patch: patch }, token: await token() }));
+  const send = (id, patch) => change(async () => { await call('/rest/v1/rpc/save_doc', { body: { p_id: id, p_patch: patch }, token: await token(), ms: 10000 }); off = false; if (known) { known = { ...known, [id]: mix(known[id], patch) }; keepCopy(); } });
+  /* sending the same change twice is harmless, so a change that may not have arrived simply goes again */
+  const flush = () => busy ??= (async () => {
+    let sent = 0;
+    try {
+      await (navigator.locks ? navigator.locks.request(QK, run) : run());
+      async function run() {
+        for (let q; (q = queue().find(x => !x.bad));) {
+          try { await send(q.id, q.p); q.s.removeItem(q.k); sent++; tell(); }
+          catch (e) { if (e.code === 'offline') { off = true; break; } if (e.code === 'signed_out' || e.status === 401 || e.status === 429 || e.status >= 500) break; q.s.setItem(q.k, JSON.stringify({ uid, id: q.id, p: q.p, bad: 1 })); }
+        }
+      }
+    } finally { busy = null; tell(); }
+    if (sent && !queue().some(q => !q.bad)) load().catch(() => {});
+  })();
+  const save = async (id, patch) => {
+    if (navigator.onLine !== false && !queue().some(q => !q.bad)) try { return await send(id, patch); } catch (e) { if (e.code !== 'offline') throw e; }
+    seen++; wait(id, patch); off ||= navigator.onLine === false; tell(); if (navigator.onLine !== false) flush();
+  };
   const col = {
     doc: id => ({ get: async () => ({ exists: true, metadata: {} }), set: p => save(id, p), update: p => save(id, p),
-      delete: () => change(async () => call('/rest/v1/docs?id=eq.' + encodeURIComponent(id), { method: 'DELETE', token: await token() })) }),
+      delete: () => change(async () => { await call('/rest/v1/docs?id=eq.' + encodeURIComponent(id), { method: 'DELETE', token: await token() }); for (const q of queue()) if (q.id === id) q.s.removeItem(q.k); if (known) { delete known[id]; keepCopy(); } tell(); }) }),
     onSnapshot(next, fail) {
-      listen = next; load().catch(fail); let last = Date.now();
-      document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - last > 15000) { last = Date.now(); load().catch(() => {}); } });
+      listen = next; let last = Date.now(), up = false; const copy = readCopy(), use = () => { if (!up && copy) { up = true; known ??= copy; show2(copy); tell(); } };
+      const t = copy && setTimeout(use, 3000); const first = () => load().then(() => { up = true; clearTimeout(t); flush(); }, e => { clearTimeout(t); if (e.code === 'offline' && copy) use(); else if (!up) fail(e); });
+      if (navigator.onLine === false && copy) { off = true; use(); } first();
+      const again = () => { last = Date.now(); (queue().some(q => !q.bad) ? flush().then(() => load()) : load()).catch(() => {}); };
+      addEventListener('online', again); addEventListener('offline', () => { off = true; tell(); });
+      setInterval(() => { if (navigator.onLine !== false && (off || queue().some(q => !q.bad))) again(); }, 20000);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - last > 15000) again(); });
+      addEventListener('beforeunload', e => { if (!read()?.stay && queue().length) e.preventDefault(); });
     }
   };
 
@@ -296,10 +338,10 @@ window.Site = (() => {
     $('agoogle').onclick = async () => { $('agoogle').disabled = true; try { await google(); } catch { $('agoogle').disabled = false; show('This browser blocked the sign-in. Allow site storage, or try another browser.'); } };
     addEventListener('pageshow', () => { $('agoogle').disabled = false; });
     addEventListener('storage', e => { if (e.key === KEY && uid && read()?.uid !== uid) location.reload(); });
-    const out = async scope => { try { await call('/auth/v1/logout?scope=' + scope, { token: await token() }); } catch {} clear(); location.replace(here()); };
+    const out = async scope => { const n = queue().length; if (n && !confirm(api.say(n))) return; forget(); try { await call('/auth/v1/logout?scope=' + scope, { token: await token() }); } catch {} clear(); location.replace(here()); };
     $('acout').onclick = () => out('local'); $('acall').onclick = () => out('global');
     $('acdelf').onsubmit = async e => { e.preventDefault(); if ($('acdel').value.trim().toLowerCase() !== email.toLowerCase()) return $('acmsg').textContent = 'That is not the email of this account. Nothing was deleted.';
-      try { await call('/rest/v1/rpc/delete_my_account', { body: {}, token: await token() }); clear(); location.replace(here()); } catch { $('acmsg').textContent = 'Your account was not deleted. Try again in a moment.'; } };
+      try { await call('/rest/v1/rpc/delete_my_account', { body: {}, token: await token() }); forget(); clear(); location.replace(here()); } catch { $('acmsg').textContent = 'Your account was not deleted. Try again in a moment.'; } };
   }
 
   /* returns the store when someone is signed in, otherwise shows the sign-in screen and returns null */
@@ -311,8 +353,8 @@ window.Site = (() => {
       if (q.has('code') && f?.v) { try { keep(await call('/auth/v1/token?grant_type=pkce', { body: { auth_code: q.get('code'), code_verifier: f.v } }), f.stay); } catch (e) { show(e.code === 'offline' ? 'Could not connect. Check your internet and try again.' : 'Google sign-in did not finish. Try again.'); return null; } }
       else if (!read()) { show(q.get('error') === 'access_denied' ? 'Sign-in was cancelled.' : 'Google sign-in did not finish. Try again.'); return null; }
     }
-    const s = read(); if (!s) { show(); return null; }
-    uid = s.uid; email = s.email; $('acem').textContent = email; $('acav').textContent = (email[0] || '').toUpperCase(); return col;
+    const s = read(); if (!s) { dropCopy(); show(); return null; }
+    uid = s.uid; email = s.email; if (!readCopy()) dropCopy(); $('acem').textContent = email; $('acav').textContent = (email[0] || '').toUpperCase(); return col;
   }
   /* feedback: anyone signed in can send, only the owner can read */
   const rpc = async (n, body) => call('/rest/v1/rpc/' + n, { body, token: await token() });
@@ -322,7 +364,8 @@ window.Site = (() => {
     list: async () => call('/rest/v1/feedback?select=id,kind,body,email,device,done,created_at&order=id.desc&limit=300', { method: 'GET', token: await token() }),
     done: async (id, v) => call('/rest/v1/feedback?id=eq.' + Number(id), { method: 'PATCH', body: { done: v }, token: await token() })
   };
-  return { on, feedback, start, email: () => email, signedIn: () => !!uid };
+  const api = { on, feedback, start, email: () => email, signedIn: () => !!uid, onState: f => { state = f; tell(); }, say: n => `${n} change${n === 1 ? ' is' : 's are'} not saved to your account yet. If you sign out now, ${n === 1 ? 'it' : 'they'} will be lost. Sign out anyway?` };
+  return api;
 })();
 
 </script>
@@ -361,8 +404,11 @@ async function write(id,patch){
 const why=e=>e?.code==='quota_exceeded'?'The storage for this tracker is full. Back up, then delete old records.':mode==='device'?'This browser refused to save. Copy a backup now so you keep your records.':'That did not save. Check your connection and try again.';
 function toDevice(){docs=readLocal();try{localStorage.setItem(KEY+'-t','1');localStorage.removeItem(KEY+'-t')}catch{persist=false}mode='device';ready()}
 function ready(){$('slow').hidden=true;render()}
-async function boot(){
-  if(!window.claude?.use){dl={save:async({filename,data})=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([data]));a.href=u;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(u),5000)}};$('dlj').hidden=$('dlc').hidden=false;if(!Site.on)return toDevice();$('usedev').hidden=true;const c=await Site.start();if(!c)return landing();const t=setTimeout(()=>{if(mode==='loading')$('slow').hidden=false},10000);col=c;return c.onSnapshot(s=>{const d={};s.docs.forEach(x=>d[x.id]=x.data());clearTimeout(t);if(mode==='demo')real=d;else{docs=d;const first=mode==='loading';mode='account';first?ready():render();if(first)fbLoad(true)}},()=>{clearTimeout(t);$('slow').hidden=false})}
+/* the line under the title says when records are waiting for internet */
+let net=null;
+function netPaint(){if(mode!=='account'||!net)return;const n=net.waiting,m=net.offline?n?`No internet. ${n} change${n===1?' is':'s are'} kept ${net.stays?'on this device':'in this tab. Keep it open'} and will be saved when you are back online.`:'No internet. You can still add records. They will be saved when you are back online.':n?`Saving ${n} change${n===1?'':'s'}…`:net.failed?`${net.failed} change${net.failed===1?'':'s'} could not be saved. Download a backup from Profile, then tell us in Send feedback.`:'';$('where').textContent=m;$('where').hidden=!m;$('where').classList.toggle('offl',!!m)}
+async function boot(){if(Site.on&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+  if(!window.claude?.use){dl={save:async({filename,data})=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([data]));a.href=u;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(u),5000)}};$('dlj').hidden=$('dlc').hidden=false;if(!Site.on)return toDevice();$('usedev').hidden=true;const c=await Site.start();if(!c)return landing();const t=setTimeout(()=>{if(mode==='loading')$('slow').hidden=false},10000);col=c;Site.onState(x=>{net=x;netPaint()});return c.onSnapshot(s=>{const d={};s.docs.forEach(x=>d[x.id]=x.data());clearTimeout(t);if(mode==='demo')real=d;else{docs=d;const first=mode==='loading';mode='account';first?ready():render();if(first)fbLoad(true)}},()=>{clearTimeout(t);$('slow').hidden=false})}
   const t=setTimeout(()=>{if(mode==='loading')$('slow').hidden=false},10000);
   claude.use('sample').then(f=>{sample=f;paintI()}).catch(()=>{});
   claude.use('downloads').then(d=>{dl=d;$('dlj').hidden=$('dlc').hidden=!d}).catch(()=>{});
@@ -429,7 +475,7 @@ const dayN=d=>d===today()?'Today':new Date(...d.split('-').map((x,i)=>i===1?x-1:
 function render(){
   if(mode==='loading')return;per={records:pr,learn:ps}[page()]||po;derive();document.body.classList.remove('nonav');
   $('demo').hidden=mode!=='demo';$('auth').hidden=true;$('exl').hidden=C.length>0||mode==='demo';$('openbak').hidden=hasProf();$('navprof').hidden=!hasProf();if(hasProf()){const m=mode==='demo'?'you@example.com':Site.email();$('acem').textContent=m;$('acav').textContent=(m[0]||'').toUpperCase()}
-  {const m=mode==='device'?persist?'Saved only in this browser. Back up often.':'This browser will not keep records. Copy a backup before you close.':'';$('where').textContent=m;$('where').hidden=!m}
+  {const m=mode==='device'?persist?'Saved only in this browser. Back up often.':'This browser will not keep records. Copy a backup before you close.':'';if(mode!=='account'||!net){$('where').textContent=m;$('where').hidden=!m;$('where').classList.remove('offl')}else netPaint()}
   if(moveN&&mode==='account'){const n=moveN;moveN=0;toast(n+' record'+(n>1?'s':'')+' found on this device.','Move to my account',async()=>{const l=readLocal();await restore(l,!docs.settings);try{localStorage.removeItem(KEY)}catch{}})}
   if(!C.includes(V))V=C.find(c=>E.some(e=>e.c===c))||C.find(c=>S.open[c])||C[0]||'';const h=V,now=today().slice(0,7);
   document.querySelectorAll('.vs').forEach(x=>{x.innerHTML=C.map(c=>`<button data-v="${c}" aria-pressed="${c===V}">${esc(sym(c)===c?c:sym(c)+' '+c)}</button>`).join('');if(x.id!=='ctlv')x.hidden=C.length<2});
@@ -887,7 +933,7 @@ function accUI(set){const k=kind(),m=k==='move',c=$('cur').value,bk=k==='save'&&
   $('toF').hidden=!m||$('cur').value===$('cur2').value;if(m)$('amt2q').textContent=`How much arrived, in ${cname($('cur2').value)}?`}
 const freshDate=()=>{$('date').max=today();if(!dateT&&!editing)$('date').value=today()},edB=x=>['cancel','copy','del'].forEach(i=>$(i).hidden=!x);
 function clearF(){accT=false;keepA=[];$('mvf').value=$('mvt').value='';chEd=false;editing=null;pend=null;repId=null;$('rep').checked=false;$('repe').value='m';splOn=false;SPL=[];$('goal').value='';dateT=false;for(const i of['amt','amt2','cat','who'])$(i).value='';$('back').checked=false;$('save').textContent='Save';edB(0);$('err').hidden=true;if(V)$('cur').value=V;freshDate();chips();goalOpts();echo()}
-function fill(e,ed){clearF();$('amt').value=e.a;$('cur').value=e.c;if(e.c2){$('amt2').value=e.a2;$('cur2').value=e.c2}$('cat').value=e.cat;$('who').value=e.who;$('back').checked=e.back;setK(e.k);accT=true;keepA=[e.acc,e.acc2];accUI(e);echo();$('goal').value=S.goals[e.goal]?e.goal:'';if(ed){editing=e;dateT=true;$('date').value=e.d;$('save').textContent='Save changes';edB(1);goalOpts()}go('add')}
+function fill(e,ed){clearF();$('toast').hidden=true;$('amt').value=e.a;$('cur').value=e.c;if(e.c2){$('amt2').value=e.a2;$('cur2').value=e.c2}$('cat').value=e.cat;$('who').value=e.who;$('back').checked=e.back;setK(e.k);accT=true;keepA=[e.acc,e.acc2];accUI(e);echo();$('goal').value=S.goals[e.goal]?e.goal:'';if(ed){editing=e;dateT=true;$('date').value=e.d;$('save').textContent='Save changes';edB(1);goalOpts()}go('add')}
 $('chips').onclick=e=>{const c=e.target.dataset.c;if(c){$('cat').value=c;chips()}};
 $('quick').onclick=e=>{const b=e.target.closest('button');if(b){if(needCur(()=>b.click()))return;clearF();$('toast').hidden=true;setK(b.dataset.q);go('add');$('amt').focus()}};
 $('recent').onclick=$('list').onclick=ev=>{const b=ev.target.closest('.rec'),e=b&&E.find(x=>x.id===b.dataset.ed);if(e)e.k==='loan'?openLoan(e.loan):fill(e,1)};
@@ -973,10 +1019,11 @@ let dr=null;{const B=$('bal'),kids=()=>[...B.querySelectorAll('.cc')],still0=()=
 const TOUR=()=>[['home','#bal','What you have','Each currency has its own box. It counts all you have not spent, savings included.'+(C.length>1?' Hold a box and drag it to change the order. Tap Add another currency for more.':' Tap Add another currency for more.')],
  ['home','#quick','Quick buttons','Something happened with your money? Tap what it was, type the amount and save.'],
  ['home','#acard','Accounts','Add your checking, savings, cash, credit card or any other account, and see what each one holds. Transfer moves money between them.'],
+ ['home','#upcard','Coming up','Rent, salary, internet and other things that repeat are listed here before they are due. On the day, one tap records them.'],
  ['records','#sumk','Records','Every payment is kept here, with totals for a week, a month, a year or any dates you choose. Tap a box, such as Support, to see only those payments.'],
- ['add','#kinds','Add','Record one payment, or upload a PDF, Excel or CSV bank statement and have it sorted for you.'],
+ ['add','#kinds','Add','Choose income, expense, transfer or another kind, then save. You can split one payment into parts, or upload a PDF, Excel or CSV bank statement and have it sorted for you.'],
  ['plan','#budc','Plan','Set a monthly budget for food, transport and more, and see how your real spending compares. You can also save toward goals, such as a car or a house.'],
- ['learn','#stc','Statistics','See where your money came from and where it went. Tap a line to see its payments.'],
+ ['learn','#stc','Statistics','See where your money came from and where it went. Tap a line to see its payments. Lower down you can print a monthly or yearly report.'],
  ...(hasProf()?[['profile','#acout','Profile','Open this from any page with the round icon at the top right. Sign out here, change currencies, back up your records or send us feedback.']]:[])];
 let tl=[],ti=0,tk=0;const nap=n=>new Promise(f=>setTimeout(f,n));
 function spot(el,pad=8,clip=1e9){const r=el.getBoundingClientRect(),h=$('hole').style,t=Math.max(6,r.top-pad),l=Math.max(6,r.left-pad);h.left=l+'px';h.top=t+'px';h.width=Math.min(innerWidth-6,r.right+pad)-l+'px';h.height=Math.max(40,Math.min(r.bottom+pad-t,clip))+'px'}
@@ -989,12 +1036,12 @@ function tour(){if($('tour').open)return;tl=TOUR();$('tour').showModal();tstep(0
 $('tnext').onclick=()=>ti<tl.length-1?tstep(ti+1):$('tour').close();$('tback').onclick=()=>tstep(ti-1,true);$('tskip').onclick=()=>$('tour').close();$('tour').onclose=()=>{tk++;go('home');scrollTo(0,0)};addEventListener('resize',()=>{if($('tour').open)tstep(ti,true)});
 
 /* welcome page: the sample screens are the real screens, drawn once with the example figures */
-const LOOK=[['Home','See what you have now, and what each of your accounts holds.'],['Records','Every payment in one list. Look at one account, a week, a month or any dates.'],['Plan','Set a monthly budget, see what is left, and save for a car, land or a wedding.'],['Stats','See where your money came from and where it went.']];
+const LOOK=[['Home','See what you have now, what each account holds, and which bills are coming up.'],['Records','Every payment in one list. Look at one account, a week, a month or any dates.'],['Plan','Set a monthly budget, see what is left, and save for a car, land or a wedding.'],['Stats','See where your money came from and where it went, then print a monthly or yearly report.']];
 function landing(){
   sampleData(['USD','EUR']);mode='demo';pr='year';po=ps='month';V='USD';render();const pd=(v,t)=>`<div class="row num" style="gap:8px;font-weight:700"><span class="bt" style="font-weight:700">‹</span>${esc(t)}<span class="bt" style="font-weight:700">›</span></div><div class="seg s-per">${['Week','Month','Year','All','Custom'].map(x=>`<div class="bt${x===v?' on':''}">${x}</div>`).join('')}</div>`,mn=mname(ym,{month:'short',year:'numeric'});const sw=v=>`<div class="seg num">${C.map(c=>`<div class="bt${c===v?' on':''}">${esc(sym(c)+' '+c)}</div>`).join('')}</div>`;
   const get=(id,cls='',n=99)=>{const b=$(id).cloneNode(true);b.removeAttribute('id');b.className=cls+' num';b.querySelectorAll('.act,.grip,.addc').forEach(x=>x.remove());b.querySelectorAll('button').forEach(x=>{const d=document.createElement('div');d.className=x.className+' bt'+(x.getAttribute('aria-pressed')==='true'?' on':'');if(x.dataset.f)d.dataset.f=x.dataset.f;d.innerHTML=x.innerHTML;x.replaceWith(d)});b.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));[...b.children].slice(n).forEach(x=>x.remove());return b.outerHTML},card=(t,h)=>`<div class="card st"><h3>${t}</h3>${h}</div>`;
   const goals=document.querySelector('.goalsb');goals.id='tmpg';per=pr;records();
-  const P=[get('bal','s-bal')+card('Accounts',get('acl','s-pv'))+card(esc($('hmon').textContent),get('flow','st'))+card('Latest records',get('recent')),sw('USD')+pd('Year',ym.slice(0,4))+card(esc($('sumt').textContent),get('sumk','s-sumk')+'<div class="s-fld"><b>Account</b><div>All accounts</div></div>'+get('list','',9)),sw('USD')+pd('Month',mn).replace('<div class="bt">Week</div>','').replace('<div class="bt">Custom</div>','')+card(esc($('budh').textContent),get('budb','st'))+card('What I am saving for',get('tmpg','st'))+card(esc($('planh').textContent),get('planb','st'))];P.push(sw('USD')+pd('Month',mn)+`<div class="card st">${get('sttab','s-sttab')}${get('stp','pie')}${get('stl')}</div>`+card('What the numbers say',get('obs','s-obs'))+card('Last six months',get('trend','s-trend')));
+  const P=[get('bal','s-bal')+card('Accounts',get('acl','s-pv'))+card(esc($('hmon').textContent),get('flow','st'))+card('Coming up',get('upl','s-pv',4))+card('Latest records',get('recent')),sw('USD')+pd('Year',ym.slice(0,4))+card(esc($('sumt').textContent),get('sumk','s-sumk')+'<div class="s-fld"><b>Account</b><div>All accounts</div></div>'+get('list','',9)),sw('USD')+pd('Month',mn).replace('<div class="bt">Week</div>','').replace('<div class="bt">Custom</div>','')+card(esc($('budh').textContent),get('budb','st'))+card('What I am saving for',get('tmpg','st'))+card(esc($('planh').textContent),get('planb','st'))];P.push(sw('USD')+pd('Month',mn)+`<div class="card st">${get('sttab','s-sttab')}${get('stp','pie')}${get('stl')}</div>`+card('What the numbers say',get('obs','s-obs'))+card('Last six months',get('trend','s-trend')));
   goals.removeAttribute('id');mode='loading';docs={};V='';po=ps='month';document.querySelectorAll('[data-s]').forEach(x=>x.hidden=true);$('ctl').hidden=$('demo').hidden=true;document.body.classList.add('land');document.body.classList.remove('nonav');$('auth').hidden=false;
   const tl=document.querySelector('.look [role=tablist]');tl.innerHTML=LOOK.map(([n],i)=>`<button type="button" role="tab" id="lt${i}" aria-controls="lview">${n}</button>`).join('');
   const T=[...tl.children],show=i=>{T.forEach((b,n)=>{b.setAttribute('aria-selected',n===i);b.tabIndex=n===i?0:-1});$('lcap').textContent=LOOK[i][1];$('lview').innerHTML=P[i];$('lview').scrollTop=0};
@@ -1008,9 +1055,10 @@ const STEPS=[
  ['Start with your currencies','Tap each currency you use and type what you have now. The tracker counts from there, so you always see what remains.',()=>`<div class="gp in1" style="padding:20px"><p>You have now</p><p class="big">$<span id="gcount">1,200</span></p></div>`],
  ['Add your accounts','Checking, savings, cash, a credit card or any other kind. See what each one holds, and use Transfer when you move money between them.',()=>`${line('living','Checking','$1,100',.1).replace(ic('living'),aic('chk'))}${line('save','Savings','$100',.35)}<div class="gp in1" style="--d:.8s"><div class="gl"><span>Checking to Savings</span><span>$100</span></div><div class="sv">Transfer</div></div>`],
  ['Tap Add when money moves','Choose what happened, type the amount and save. You can also upload a PDF, Excel or CSV bank statement and have it sorted for you.',()=>`<div class="gp"><div class="gl"><span>How much?</span><span style="font-size:24px"><span class="tp">$50</span></span></div><div class="gf"><span class="pk">Parents</span><span>Siblings</span><span>Friends</span></div><div class="sv">Save</div></div>${line('support','Parents','−$50',2.9)}<div class="fing"></div>`],
- ['Records keeps it all together','See a week, a month, a year or any dates, one currency or account at a time. Tap a box, such as Support, to see only those payments. Tap a payment to change it.',()=>`<div class="g4">${[['Income','$1,850'],['Expense','$900'],['Support','$400'],['Giving','$185']].map(([n,v],i)=>`<div class="gp in1" style="--d:${i*.18}s"><div>${n}<b>${v}</b></div></div>`).join('')}</div>${line('save','Balance','$365',.9)}`],
+ ['Records keeps it all together','See a week, a month, a year or any dates, one currency or account at a time. Tap a box, such as Support, to see only those payments. Tap a payment to change it. It works without internet too.',()=>`<div class="g4">${[['Income','$1,850'],['Expense','$900'],['Support','$400'],['Giving','$185']].map(([n,v],i)=>`<div class="gp in1" style="--d:${i*.18}s"><div>${n}<b>${v}</b></div></div>`).join('')}</div>${line('save','Balance','$365',.9)}`],
+ ['Know what is coming up','Add rent, salary, internet or anything that repeats, by the week, month, 3 months or year. You see it before it is due, and one tap records it.',()=>`${line('living','Rent, Jan 2','−$900',.1)}${line('income','Salary, Jan 5','+$1,850',.4)}<div class="gp in1 gl" style="--d:.8s"><span>After these, about</span><span>$2,150</span></div>`],
  ['Set a budget and goals','On Plan, choose how much to spend on each thing every month. You see what is left, and when you go over.',()=>`<div class="gp gb">${grow('Food','$380 of $500',76,0,.1)}${grow('Transport','$190 of $300',63,0,.35)}${grow('Parents','$350 of $350',100,0,.6)}</div><div class="gp gb">${grow('New car','40% saved',40,0,.9)}</div>`],
- ['See where it all went','Stats shows your income and spending by category. Tap a category to see its payments.',()=>`<div class="gp in1 gl" style="gap:18px"><svg viewBox="0 0 42 42" style="width:110px;height:110px;flex:none;stroke-linecap:butt" aria-hidden="true">${[[50,1,25],[28,2,-25],[22,3,-53]].map(([p,c,o])=>`<circle cx="21" cy="21" r="15.9155" pathLength="100" style="fill:none;stroke-width:6.200;stroke:var(--c${c})" stroke-dasharray="${p-.8} ${100.8-p}" stroke-dashoffset="${o}"/>`).join('')}</svg><div style="flex:1;font-size:14px">${[['Rent','50%',1],['Food','28%',2],['Parents','22%',3]].map(([n,v,c])=>`<div class="gl" style="padding:4px 0"><span><i style="display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;background:var(--c${c})"></i>${n}</span><span>${v}</span></div>`).join('')}</div></div>`],
+ ['See where it all went','Stats shows your income and spending by category. Tap a category to see its payments, or print a report for a month or a year.',()=>`<div class="gp in1 gl" style="gap:18px"><svg viewBox="0 0 42 42" style="width:110px;height:110px;flex:none;stroke-linecap:butt" aria-hidden="true">${[[50,1,25],[28,2,-25],[22,3,-53]].map(([p,c,o])=>`<circle cx="21" cy="21" r="15.9155" pathLength="100" style="fill:none;stroke-width:6.200;stroke:var(--c${c})" stroke-dasharray="${p-.8} ${100.8-p}" stroke-dashoffset="${o}"/>`).join('')}</svg><div style="flex:1;font-size:14px">${[['Rent','50%',1],['Food','28%',2],['Parents','22%',3]].map(([n,v,c])=>`<div class="gl" style="padding:4px 0"><span><i style="display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;background:var(--c${c})"></i>${n}</span><span>${v}</span></div>`).join('')}</div></div>`],
  ['Your profile keeps you in control','Open Profile from the round icon at the top right. Sign out there when you finish, especially on a shared phone. You can also back up your records there, or send us feedback.',()=>`<div class="gp gl in1">${ic('loan')}<span style="flex:1">Signed in with Google</span></div><div class="sv ring" style="margin-top:10px;padding:13px;background:#fff;color:#073b2a">Sign out</div>${line('save','Back up or restore','',.35)}`]];
 let gi=0,gt=0;const still=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 function step(n){gi=n;const[t,x,h]=STEPS[n],last=n===STEPS.length-1;$('gst').innerHTML=h();$('gtt').textContent=t;$('gtx').textContent=x;$('gno').textContent=`${n+1} of ${STEPS.length}`;document.querySelector('.dots').innerHTML=STEPS.map((_,i)=>`<i class="${i===n?'on':''}"></i>`).join('');$('gbk').hidden=!n;$('gsk').hidden=last;$('gnx').textContent=last?'Done':'Next';
@@ -1030,7 +1078,7 @@ let was;function sampleData(only){const now=today().slice(0,7),ok=c=>!only||only
     ad('move',Math.round(790*v),'USD','','Card payment',{n:27,a2:Math.round(790*v),c2:'USD',acc2:'a4'});ad('move',100,'USD','','Cash for the month',{n:3,a2:100,c2:'USD',acc2:'a3'});ad('move',150,'USD','','Monthly investment',{n:10,a2:150,c2:'USD',acc2:'a9'});ad('living',60+i*9,'USD','Fun','',{acc:'a3',n:20});ad('save',600,'USD','Goal','',{goal:'g1',acc2:'a2',n:2});if(i)ad('giving',420,'USD','Tithe','Church');
     if(i===2)it.l1={k:'loan',sub:'lend',loan:'l1',acc:'a1',a:300,c:'USD',who:'Chidi',by:shift(now,1)+'-10',d:m+'-12',u:1};if(i===1)it.l2={k:'loan',sub:'back',loan:'l1',acc:'a1',a:100,c:'USD',who:'Chidi',d:m+'-20',u:1};
     ad('living',330/v,'EUR','Business costs','Software',{n:7});ad('support',210*v,'EUR','Siblings','Sofia',{n:22});ad('giving',70,'EUR','Charity','',{n:12});ad('save',280,'EUR','Goal','',{goal:'g3',acc2:'a8',n:19});
-    ad('income',900*v,'GBP','Business','Online shop',{n:16});ad('living',340/v,'GBP','Business costs','Stock',{n:23});ad('support',180,'GBP','School fees','Ada',{n:8});ad('giving',45,'GBP','Community','',{n:14});
+    if(i<2)[['Food',64],['Health',18],['Fun',12]].forEach(([c,a])=>ad('living',a,'USD',c,'Supermarket',{acc:'a4',n:9,sp:'s'+i}));ad('income',900*v,'GBP','Business','Online shop',{n:16});ad('living',340/v,'GBP','Business costs','Stock',{n:23});ad('support',180,'GBP','School fees','Ada',{n:8});ad('giving',45,'GBP','Community','',{n:14});
     ad('move',300,'USD','','Sent home',{n:3,a2:417000,c2:'NGN',acc2:'a7'});ad('income',185000*v,'NGN','Business','Shop sales',{n:21});ad('support',250000*v,'NGN','Parents','Mum and Dad',{n:5});ad('support',120000,'NGN','School fees','Ada',{n:9});ad('living',90000/v,'NGN','Business costs','Shop stock',{n:24});ad('giving',40000,'NGN','Community','Village project',{n:13});ad('save',20000,'NGN','Goal','',{goal:'g2',acc2:'a0',n:22});docs['m-'+m]={items:it}}
   return now}
 $('startdemo').onclick=()=>{was=mode;real=docs;fa='';ps='month';const now=sampleData();document.body.classList.remove('land');mode='demo';pr='year';po='month';ym=now;V='USD';render();clearF();formK();go('home');scrollTo(0,0)};

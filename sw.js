@@ -1,4 +1,4 @@
-// This address used to serve GetCheckAm, which stored itself on visitors' phones.
+// This address used to serve the CheckAm product check, which stored itself on visitors' phones.
 // This file replaces that copy, clears only its caches, and then removes itself.
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil((async () => {

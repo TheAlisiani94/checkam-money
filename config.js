@@ -3,5 +3,7 @@
 // While these are empty the site runs in test mode: no accounts, records stay in the browser.
 window.TRACKER_CONFIG = {
   url: 'https://hibmcacdcccazptbwhoz.supabase.co',
-  key: 'sb_publishable_ixiTybFFb_X2Li-gfbxTPg_ECjmRz1r'
+  key: 'sb_publishable_ixiTybFFb_X2Li-gfbxTPg_ECjmRz1r',
+  // Google client ID (also public) that lets people keep receipts in their own Drive. Empty hides receipts.
+  drive: ''
 };

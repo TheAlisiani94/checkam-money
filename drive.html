@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>GetCheckAm</title><style>:root{color-scheme:light dark}body{font:18px/1.5 system-ui,sans-serif;margin:0;min-height:100vh;display:grid;place-content:center;text-align:center;padding:24px;background:light-dark(#eef3f0,#0b1310);color:light-dark(#10201a,#eef5f1)}</style></head>
+<body><p id="m">You can close this window and go back to GetCheckAm.</p>
+<script>
+// Google sends the person here after they answer. The answer goes to the GetCheckAm page in this same browser, nowhere else.
+const h = new URLSearchParams(location.hash.slice(1)); history.replaceState(null, '', location.pathname);
+if (h.get('state')) { const c = new BroadcastChannel('getcheckam-drive'); c.postMessage({ state: h.get('state'), token: h.get('access_token'), scope: h.get('scope') || '', secs: +h.get('expires_in') || 3600 }); setTimeout(() => close(), 300); }
+</script></body></html>

@@ -113,7 +113,7 @@ window.Site = (() => {
     $('agoogle').onclick = async () => { $('agoogle').disabled = true; try { await google(); } catch { $('agoogle').disabled = false; show('This browser blocked the sign-in. Allow site storage, or try another browser.'); } };
     addEventListener('pageshow', () => { $('agoogle').disabled = false; });
     addEventListener('storage', e => { if (e.key === KEY && uid && read()?.uid !== uid) location.reload(); });
-    const out = async scope => { const n = queue().length; if (n && !confirm(api.say(n))) return; forget(); try { await call('/auth/v1/logout?scope=' + scope, { token: await token() }); } catch {} clear(); location.replace(here()); };
+    const out = async scope => { const n = queue().length; if (n && !confirm(I18N.tr(api.say(n)))) return; forget(); try { await call('/auth/v1/logout?scope=' + scope, { token: await token() }); } catch {} clear(); location.replace(here()); };
     $('acout').onclick = () => out('local'); $('acall').onclick = () => out('global');
     $('acdelf').onsubmit = async e => { e.preventDefault(); if ($('acdel').value.trim().toLowerCase() !== email.toLowerCase()) return $('acmsg').textContent = 'That is not the email of this account. Nothing was deleted.';
       try { await call('/rest/v1/rpc/delete_my_account', { body: {}, token: await token() }); forget(); clear(); location.replace(here()); } catch { $('acmsg').textContent = 'Your account was not deleted. Try again in a moment.'; } };

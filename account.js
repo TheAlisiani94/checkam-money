@@ -21,7 +21,7 @@ window.Site = (() => {
         body: body ? JSON.stringify(body) : undefined });
     } catch { throw { code: 'offline' }; }
     const t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null; } catch {}
-    if (!r.ok) throw { code: j?.error_code || (/account_full/.test(j?.message) ? 'quota_exceeded' : j?.code) || 'http_' + r.status, status: r.status };
+    if (!r.ok) throw { code: j?.error_code || (/account_full/.test(j?.message) ? 'quota_exceeded' : /feedback_limit/.test(j?.message) ? 'feedback_limit' : j?.code) || 'http_' + r.status, status: r.status };
     return j;
   }
 
@@ -89,5 +89,13 @@ window.Site = (() => {
     const s = read(); if (!s) { show(); return null; }
     uid = s.uid; email = s.email; $('acem').textContent = email; $('acav').textContent = (email[0] || '').toUpperCase(); return col;
   }
-  return { on, start, email: () => email, signedIn: () => !!uid };
+  /* feedback: anyone signed in can send, only the owner can read */
+  const rpc = async (n, body) => call('/rest/v1/rpc/' + n, { body, token: await token() });
+  const feedback = {
+    send: (kind, body, reply, device) => rpc('send_feedback', { p_kind: kind, p_body: body, p_reply: reply, p_device: device }),
+    owner: () => rpc('is_admin', {}),
+    list: async () => call('/rest/v1/feedback?select=id,kind,body,email,device,done,created_at&order=id.desc&limit=300', { method: 'GET', token: await token() }),
+    done: async (id, v) => call('/rest/v1/feedback?id=eq.' + Number(id), { method: 'PATCH', body: { done: v }, token: await token() })
+  };
+  return { on, feedback, start, email: () => email, signedIn: () => !!uid };
 })();

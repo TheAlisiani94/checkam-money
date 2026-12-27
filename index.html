@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8"><meta name="build" content="f34d494fd9a6">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://hibmcacdcccazptbwhoz.supabase.co https://www.googleapis.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <script>if(top!==self){document.documentElement.style.display="none";try{top.location=self.location.href}catch(e){}}</script>
@@ -33,7 +33,7 @@ const I18N = (() => {
   const ready = LNG === 'en' ? Promise.resolve() : (async () => {
     const h = document.documentElement; h.lang = LNG; h.style.visibility = 'hidden'; const show = setTimeout(() => h.style.visibility = '', 4000);
     try {
-      T = await (await fetch(`lang/${LNG}.json?v=175e6e6d40`)).json(); on = true;
+      T = await (await fetch(`lang/${LNG}.json?v=3c0a024e8e`)).json(); on = true;
       for (const k of Object.keys(T)) if (k[0] !== '=' && /\{\}|(?<!\w)#(?!\w)/.test(k)) P.push([new RegExp('^' + k.split(/(\{\}|(?<!\w)#(?!\w))/).map(x => x === '{}' ? '(.+?)' : x === '#' ? '([^\\s]{0,6}[\\s\\u00a0]?\\S*?\\d.*?)' : lit(x)).join('') + '$'), T[k], k.replace(/\{\}|#/g, '').length + (k.includes('#') ? .5 : 0)]);
       P.sort((a, b) => b[2] - a[2]);
     } catch { h.lang = 'en'; }
@@ -277,6 +277,7 @@ main{padding:22px clamp(16px,3vw,30px) 60px;display:grid;gap:20px;align-content:
 <dialog id="pickd" aria-labelledby="pickh"><div class="st"><div class="row sp" style="flex-wrap:nowrap"><h2 id="pickh">Add a currency</h2><button type="button" data-close>Close</button></div><p id="phint" role="status"></p><div id="pickc" role="group" aria-label="Currencies"></div><label for="pickm" style="max-width:320px">Another currency<select id="pickm"></select></label><form id="boxf" class="st" novalidate hidden><div id="boxes" class="num"></div><p id="perr2" class="bad" role="alert" hidden></p><button class="main" id="pickgo" style="min-height:56px;font-size:17px"></button></form></div></dialog>
 <dialog id="tour" aria-labelledby="ttt"><div id="hole"></div><div id="tcard"><div class="row sp"><div class="dots" id="tdots" aria-hidden="true"></div><small id="tno"></small></div><div aria-live="polite"><h2 id="ttt"></h2><p id="ttx" style="margin-top:6px"></p></div><div class="row sp"><button type="button" id="tskip">Skip</button><div class="row" style="margin-left:auto"><button type="button" id="tback">Back</button><button type="button" class="main" id="tnext" style="min-width:104px"></button></div></div></div></dialog>
 <dialog id="guide" aria-labelledby="gtt"><div id="gst" class="num" aria-hidden="true"></div><div class="txt"><div class="row sp"><div class="dots" aria-hidden="true"></div><small id="gno"></small></div><h2 id="gtt" tabindex="-1" style="outline:0"></h2><p id="gtx"></p><div class="row sp"><button type="button" id="gsk">Skip</button><div class="row" style="margin-left:auto"><button type="button" id="gbk">Back</button><button type="button" class="main" id="gnx" style="min-width:110px"></button></div></div></div></dialog>
+<div id="newv" role="status" hidden><span>A new version of GetCheckAm is ready.</span><button type="button" class="main">Refresh</button></div><style>#newv{position:fixed;z-index:30;top:10px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);display:flex;align-items:center;gap:14px;padding:10px 12px 10px 18px;border-radius:14px;background:var(--card);color:var(--ink);border:2px solid var(--g);box-shadow:0 10px 30px #0005;font-weight:600}#newv[hidden]{display:none}#newv button{padding:9px 18px;flex:none;width:auto}</style>
 <div id="toast" role="status" hidden></div>
 
 <script>
@@ -581,6 +582,9 @@ const pc=n=>(n>0&&n<1?'<1':Math.round(n))+(LNG==='fr'?'\u00a0%':'%');
 const opts=(sel,list,v)=>{const h=list.map(([a,b])=>`<option value="${esc(a)}">${esc(b)}</option>`).join('');if(sel._h!==h){sel._h=h;sel.innerHTML=h}if(v!=null)sel.value=v;if(sel.selectedIndex<0)sel.selectedIndex=0};
 const hasProf=()=>mode==='demo'||mode==='account'&&Site.signedIn();
 const page=()=>{const h=location.hash.slice(1);return TT[h]&&(h!=='profile'||hasProf())?h:'home'},go=p=>{if(page()===p)route();else location.hash=p};
+/* a page left open keeps running the old version. It is offered a refresh, but never in the middle of adding or uploading */
+{const own=document.querySelector('meta[name=build]')?.content;let nw=false,at=0;const show=()=>{$('newv').hidden=!nw||page()==='add'||page()==='import'},look=async()=>{if(!own||nw||document.hidden||Date.now()-at<12e4)return show();at=Date.now();try{const r=await fetch('version.txt',{cache:'no-store'}),v=r.ok?(await r.text()).trim():'';nw=/^[0-9a-f]{12}$/.test(v)&&v!==own}catch{}show()};
+  $('newv').querySelector('button').onclick=()=>location.reload();document.addEventListener('visibilitychange',look);addEventListener('focus',look);addEventListener('hashchange',()=>setTimeout(look));setInterval(look,6e5);setTimeout(look,3000)}
 function route(){if(mode==='loading')return;const p=page();document.querySelectorAll('[data-s]').forEach(s=>s.hidden=s.dataset.s!==p);document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+((q=>q==='import'?'add':q)(p==='profile'?ret.p:p))?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('ctl').hidden=!['records','plan','learn'].includes(p);$('ctlv').hidden=C.length<2;$('tools').hidden=p!=='home';$('ttl').textContent=p==='add'&&editing?'Edit record':TT[p];const pf=p==='profile';document.body.classList.toggle('onprof',pf);$('pback').hidden=!pf;$('pback').lastElementChild.textContent='Back';$('pback').setAttribute('aria-label','Back to '+TT[ret.p]);pf?$('navprof').setAttribute('aria-current','page'):$('navprof').removeAttribute('aria-current');if(!pf&&p!==lastP)ret={p,y:0};lastP=p}
 let ret={p:'home',y:0},lastP='',inApp=false;
 addEventListener('scroll',()=>{if(page()!=='profile'&&page()===lastP)ret={p:lastP,y:scrollY}},{passive:true});
@@ -1005,8 +1009,14 @@ const REMIT=/\b(remitly|lemfi|sendwave|taptap|world ?remit|western union|moneygr
 /* a statement line as the record it will become */
 const recOf=r=>{const a=ra(r),ot=r.ot?.startsWith('c:')?'':r.ot,bk=r.dir==='in'&&r.k==='save',mv=r.k==='move';return{k:r.k,cat:mv?'':r.cat||'Other',sc:SUBK.includes(r.k)?r.sc||'':'',nt:r.nt||'',who:r.who||'',raw:maskT(r.desc).slice(0,120),...(isX(r)?r.dir==='in'?{a:r.a2||0,c:otC(r),a2:r.a,c2:rc(r)}:{a:r.a,c:rc(r),a2:r.a2||0,c2:otC(r)}:{a:r.a,c:rc(r),a2:mv?r.a:0,c2:mv?rc(r):''}),back:bk,goal:'',acc:mv&&r.dir==='in'?ot:a,acc2:mv?r.dir==='in'?a:ot:'',d:r.d}};
 /* the same money leaving one uploaded account and reaching another becomes one transfer */
+const MOVEW=/\b(transfer|xfer|trf|tfr|edi|ach|pymnts?|pymts?|pmts?|payments?|deposit|withdraw\w*|contribution|funding|instant)\b/;
+function ownOf(r){const past=r.key&&E.find(e=>e.k==='move'&&e.c!==e.c2&&e.raw&&nkey(e.raw)===r.key&&(r.dir==='out'?e.c:e.c2)===rc(r));if(past){const i=(r.dir==='out'?past.acc2:past.acc)||'c:'+(r.dir==='out'?past.c2:past.c);if(othX(r).some(x=>x[0]===i))return{id:i,sure:1}}
+  const O=others(r).filter(([,a])=>a.t!=='card'&&!a.x),k=' '+r.key+' ',N=O.map(([i,a])=>({i,n:nkey(a.n),a})).filter(x=>x.n.length>3&&!/^(checking|savings?|cash|investments?|business|account|bank|main|other)$/.test(x.n)&&k.includes(' '+x.n+' ')).sort((x,y)=>y.n.length-x.n.length);if(N.length)return{id:N[0].i,sure:MOVEW.test(r.key)};
+  if(!/\b(transfer|xfer|trf|tfr)\b/.test(r.key))return null;const one=t=>{const L=O.filter(([,a])=>a.t===t);return L.length===1?L[0][0]:''},id=/\b(sav|savings?)\b/.test(r.key)?one('sav')||(O.some(([,a])=>a.t==='sav')?'':one('hys')):/\b(chk|checking)\b/.test(r.key)?one('chk'):'';return id?{id,sure:1}:null}
 function pairs(){for(const r of imp.rows){if(r.auto){r.k=r.k0;r.auto=0;r.ot=''}if(r.k==='move'&&!othX(r).some(x=>x[0]===r.ot)){r.k=DIRK[r.dir][0];r.ot='';r.cat=r.cat||FREE}}
   for(const o of imp.rows){const i=o.mate;if(!i)continue;o.on=i.on=false;if(o.dir!=='out')continue;const a=ra(o),b=ra(i);if(!a||!b||a===b)continue;o.k0=o.k;o.k='move';o.ot=b;o.auto=o.sure=1;o.on=!o.bad||o.bad===MISFIT;i.mv=`Counted once, as a transfer from ${S.acc[a].n}`}
+  /* a line that names one of the person's own accounts is money moving between them, such as "Wealthfront EDI" or "Online transfer to SAV" */
+  for(const r of imp.rows){if(r.mate||r.dup||r.ed||r.pay||r.k==='move')continue;const ow=ownOf(r);if(ow){r.k0=r.k;r.k='move';r.ot=ow.id;r.auto=1;r.sure=ow.sure?1:r.sure}}
   for(const r of imp.rows)if(r.dir==='out'&&r.k!=='move'&&!r.dup&&!r.ed&&REMIT.test(r.key)&&othX(r).some(([,a])=>a.c!==rc(r)))r.warn='Did this go to your own money in another currency? If so, choose Transfer.';
   /* paying a card is money moving, not income and not new spending */
   for(const r of imp.rows){if(!r.pay||r.mate||r.dup||r.ed)continue;const O=others(r).filter(([i,a])=>r.dir==='in'?a.t!=='card'&&!isSav(i):a.t==='card'),near=O.find(([,a])=>a.n.length>3&&r.key.includes(nkey(a.n)))||O[0];r.k0=r.k;if(near){r.k='move';r.ot=near[0];r.auto=1;if(O.length===1)r.sure=1}else if(r.dir==='in'){r.on=false;r.mv='You paid the card from another account. That is a transfer, not income, so it is left out until you say which account.';r.ask=1}else{if(r.cat===FREE||r.k!=='living')r.k='living',r.cat='Debt repayment';r.warn='Looks like a credit card payment. Untick it if you also add what the card bought.'}}}

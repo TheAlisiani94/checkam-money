@@ -14,6 +14,6 @@ self.addEventListener('fetch', e => {
   if (u.origin !== location.origin) return;
   const page = r.mode === 'navigate', key = page ? (u.pathname === '/index.html' ? '/' : u.pathname) : r;
   if (!page && /^\/lang\//.test(u.pathname) && u.search) return e.respondWith(caches.match(r).then(hit => hit || fetch(r).then(x => { if (x.ok) keep(r, x.clone()); return x; })));
-  const net = fetch(r).then(x => { if (x.ok && !x.redirected && (!page || !u.search)) keep(key, x.clone()); return x; });
+  const net = fetch(page ? new Request(r.url, { cache: 'no-cache', credentials: 'same-origin' }) : r).then(x => { if (x.ok && !x.redirected && (!page || !u.search)) keep(key, x.clone()); return x; });
   e.respondWith((async () => { const hit = await caches.match(key); try { return await (hit ? within(net, 6000) : net); } catch (err) { if (hit) return hit; if (page) { const h = await caches.match('/'); if (h && u.pathname === '/') return h; } throw err; } })());
 });

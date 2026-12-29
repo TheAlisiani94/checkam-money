@@ -1,8 +1,15 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="build" content="df277582735d">
+<html lang="en"><head><meta charset="utf-8"><meta name="build" content="90531ab35f47">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://hibmcacdcccazptbwhoz.supabase.co https://www.googleapis.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<script>if(top!==self){document.documentElement.style.display="none";try{top.location=self.location.href}catch(e){}}</script>
+<script>if(top!==self){document.documentElement.style.display="none";try{top.location=self.location.href}catch(e){}}
+/* Laptops: a trackpad pinch magnifies the whole window, so the locked menu and headings slide about. Ignore it.
+   Ctrl + scroll, Ctrl + and the browser menu still make the page bigger, and pinching back out always works. */
+if(matchMedia('(any-hover:hover) and (any-pointer:fine)').matches){let ctrl=false;const V=visualViewport,key=e=>{ctrl=e.ctrlKey||e.key==='Control'&&e.type==='keydown'};
+addEventListener('keydown',key,true);addEventListener('keyup',key,true);addEventListener('blur',()=>ctrl=false);
+addEventListener('wheel',e=>{if(e.ctrlKey&&!ctrl&&Math.abs(e.deltaY)<50&&!(V&&V.scale>1.01&&e.deltaY>0))e.preventDefault()},{passive:false});
+if('GestureEvent'in window)for(const t of['gesturestart','gesturechange'])addEventListener(t,e=>{if(!(V&&V.scale>1.01))e.preventDefault()},{passive:false});
+addEventListener('pagehide',()=>{if(V&&V.scale>1.01)history.scrollRestoration='manual'})}</script>
 <script>
 // Languages. The page is written in English; this shows it in French or Spanish. What people save stays in English
 // inside their records ("Rent"), so switching language later changes the words on every record, old and new.
@@ -33,7 +40,7 @@ const I18N = (() => {
   const ready = LNG === 'en' ? Promise.resolve() : (async () => {
     const h = document.documentElement; h.lang = LNG; h.style.visibility = 'hidden'; const show = setTimeout(() => h.style.visibility = '', 4000);
     try {
-      T = await (await fetch(`lang/${LNG}.json?v=e6ed468c9d`)).json(); on = true;
+      T = await (await fetch(`lang/${LNG}.json?v=378b981c8f`)).json(); on = true;
       for (const k of Object.keys(T)) if (k[0] !== '=' && /\{\}|(?<!\w)#(?!\w)/.test(k)) P.push([new RegExp('^' + k.split(/(\{\}|(?<!\w)#(?!\w))/).map(x => x === '{}' ? '(.+?)' : x === '#' ? '([^\\s]{0,6}[\\s\\u00a0]?\\S*?\\d.*?)' : lit(x)).join('') + '$'), T[k], k.replace(/\{\}|#/g, '').length + (k.includes('#') ? .5 : 0)]);
       P.sort((a, b) => b[2] - a[2]);
     } catch { h.lang = 'en'; }
@@ -69,7 +76,7 @@ const I18N = (() => {
 :root{color-scheme:light dark;--bg:light-dark(#eef3f0,#0b1310);--card:light-dark(#fff,#15201b);--ink:light-dark(#10201a,#eef5f1);--mut:light-dark(#53645c,#a3b5ac);--line:light-dark(#dbe4df,#28372f);--g:light-dark(#0b5a3c,#7fdcae);--on:light-dark(#fff,#06251a);--mint:light-dark(#dcf1e6,#1d3b2e);--gold:light-dark(#e2a52e,#e8b54f);--bad:light-dark(#b3261e,#ff9d92)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}@media(any-hover:hover) and (any-pointer:fine){html{touch-action:pan-x pan-y}}@media(min-width:761px){html{scrollbar-gutter:stable}}#duel .ln:last-child{padding-bottom:0}
 h1,h2,h3,p{margin:0}h1{font-size:19px;font-weight:800}h2{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.02em}h3{font-size:18px;font-weight:700}
 small,.mut{color:var(--mut);font-size:14px}.bad{color:var(--bad)}.num{font-variant-numeric:tabular-nums}
 label{display:grid;gap:6px;font-size:14px;font-weight:600}
@@ -761,7 +768,7 @@ const LS={lend:-1,borrow:1,back:1,repay:-1};
 function loans(){const m={};for(const e of E)if(e.k==='loan'&&(e.sub==='lend'||e.sub==='borrow'))m[e.id]={...e,paid:0,pays:[]};for(const e of E)if(e.k==='loan'&&(e.sub==='back'||e.sub==='repay')&&m[e.loan]){m[e.loan].paid+=e.a;m[e.loan].pays.push(e)}return Object.values(m).map(l=>({...l,left:rnd(l.a-l.paid,l.c)}))}
 const loanT=e=>({lend:'Lent to ',borrow:'Borrowed from ',back:'Paid back by ',repay:'Paid back to '}[e.sub]+(e.who||'someone'));
 function extras(){
-  const D=dueList();$('due').hidden=!D.length;$('duel').innerHTML=D.map(x=>`<div class="ln">${ic(x.r.k)}<span><b>${esc(repN(x.r))}</b><small>${esc(K[x.r.k])}, due ${esc(dayN(x.d))}</small></span><b class="num">${esc(fmt(x.r.a,x.r.c))}</b><div class="row act"><button class="main" data-dy="${esc(x.id)}" data-m="${x.m}" data-d="${x.d}">Done</button><button data-dc="${esc(x.id)}" data-m="${x.m}" data-d="${x.d}">Change</button><button data-ds="${esc(x.id)}" data-m="${x.m}" data-d="${x.d}">Skip</button></div></div>`).join('');
+  const D=dueList();$('due').hidden=!D.length;$('duel').innerHTML=D.map(x=>`<div class="ln">${ic(x.r.k)}<span><b>${esc(repN(x.r))}</b><small>${esc(K[x.r.k])}, due ${x.d===today()?'today':esc(dayN(x.d))}</small></span><b class="num">${esc(fmt(x.r.a,x.r.c))}</b><div class="row act"><button class="main" data-dy="${esc(x.id)}" data-m="${x.m}" data-d="${x.d}">Done</button><button data-dc="${esc(x.id)}" data-m="${x.m}" data-d="${x.d}">Change</button><button data-ds="${esc(x.id)}" data-m="${x.m}" data-d="${x.d}">Skip</button></div></div>`).join('');
   upPaint();const R=Object.entries(S.rep).filter(([id,r])=>nextOn(id,r)).sort((a,b)=>nextOn(...a).localeCompare(nextOn(...b)));$('repl').innerHTML=R.map(([id,r])=>`<button class="rec" data-rp="${esc(id)}">${ic(r.k)}<span><b>${esc(repN(r))}</b><small>${esc(FQ[r.f].n)}, next ${esc(dayN(nextOn(id,r)))}</small></span><span class="a">${esc(fmt(r.a,r.c))}</span></button>`).join('')||'<p class="mut">Nothing here yet. Add your rent, salary, school fees or any bill, and Home will remind you on the day.</p>';
   const G=Object.entries(S.goals).map(([id,g])=>{const v=rnd(goalSum(id),g.c),left=rnd(g.t-v,g.c),days=g.by?Math.round((new Date(g.by+'T12:00')-new Date(today()+'T12:00'))/864e5):0,mo=Math.max(1,Math.ceil(days/30.44));
     const say=left<=0?'Goal reached.':!g.by?`${fmt(left,g.c)} to go.`:days<0?`${fmt(left,g.c)} to go. The date has passed.`:`${fmt(left,g.c)} to go by ${dlong(g.by)}`+(mo>1?`, about ${fmt(Math.ceil(left/mo*10**dec(g.c))/10**dec(g.c),g.c)} a month.`:'.');

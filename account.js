@@ -136,6 +136,7 @@ window.Site = (() => {
   const feedback = {
     send: (kind, body, reply, device) => rpc('send_feedback', { p_kind: kind, p_body: body, p_reply: reply, p_device: device }),
     owner: () => rpc('is_admin', {}),
+    users: () => rpc('user_counts', {}),
     list: async () => call('/rest/v1/feedback?select=id,kind,body,email,device,done,created_at&order=id.desc&limit=300', { method: 'GET', token: await token() }),
     done: async (id, v) => call('/rest/v1/feedback?id=eq.' + Number(id), { method: 'PATCH', body: { done: v }, token: await token() })
   };

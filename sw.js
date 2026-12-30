@@ -11,7 +11,7 @@ const within = (p, ms) => new Promise((ok, no) => { const t = setTimeout(() => n
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url); if (r.method !== 'GET') return;
   if (FONTS.test(r.url)) return e.respondWith(caches.match(r).then(hit => hit || fetch(r).then(x => { if (x.ok || x.type === 'opaque') keep(r, x.clone()); return x; })));
-  if (u.origin !== location.origin) return;
+  if (u.origin !== location.origin || /\.mp4$/.test(u.pathname)) return; // videos go straight to the network, so they can skip ahead and never fill the phone
   const page = r.mode === 'navigate', key = page ? (u.pathname === '/index.html' ? '/' : u.pathname) : r;
   if (!page && /^\/lang\//.test(u.pathname) && u.search) return e.respondWith(caches.match(r).then(hit => hit || fetch(r).then(x => { if (x.ok) keep(r, x.clone()); return x; })));
   const net = fetch(page ? new Request(r.url, { cache: 'no-cache', credentials: 'same-origin' }) : r).then(x => { if (x.ok && !x.redirected && (!page || !u.search)) keep(key, x.clone()); return x; });
